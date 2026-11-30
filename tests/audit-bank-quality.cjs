@@ -13,7 +13,7 @@ for (const track of tracks) for (const category of categories) {
   const duplicateTitles = titles.length - new Set(titles).size;
   const duplicateRows = items.length - new Set(items.map(item => JSON.stringify(item))).size;
   const tagDuplicates = ['people', 'laws'].includes(category) ? items.filter(item => { const tags = String(item[3] || '').split('・').filter(Boolean); return tags.length !== new Set(tags).size; }).length : 0;
-  const truncationFlags = items.filter(item => item.some(value => typeof value === 'string' && /…|\\.{3,}/u.test(value))).length;
+  const truncationFlags = items.filter(item => item.some(value => typeof value === 'string' && /…|\.{3,}/u.test(value))).length;
   const punctuationFlags = items.filter(item => item.some(value => typeof value === 'string' && /[。！？]{2,}/u.test(value))).length;
   const repeatedSentenceRows = items.filter(item => item.some(value => {
     if (typeof value !== 'string') return false;
