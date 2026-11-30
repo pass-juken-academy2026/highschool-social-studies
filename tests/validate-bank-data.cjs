@@ -94,7 +94,8 @@ for (const track of tracks) {
     if (titles.length !== new Set(titles).size) throw new Error(`${track}.${category}: duplicate titles detected`);
     if (items.length !== new Set(items.map(item => JSON.stringify(item))).size) throw new Error(`${track}.${category}: duplicate rows detected`);
     const expectedLength = ['people', 'laws'].includes(category) ? 4 : 3;
-    if (items.some(item => item.length !== expectedLength)) throw new Error(`${track}.${category}: malformed row shape`);
+    if (items.some(item => !Array.isArray(item) || item.length !== expectedLength)) throw new Error(`${track}.${category}: malformed row shape`);
+    if (items.some(item => item.some(value => typeof value !== 'string' || value.trim().length === 0))) throw new Error(`${track}.${category}: empty or non-string field detected`);
     if (['people', 'laws'].includes(category)) {
       for (const item of items) {
         const tags = String(item[3] || '').split('・').filter(Boolean);
