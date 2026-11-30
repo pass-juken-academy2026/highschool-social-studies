@@ -22,10 +22,10 @@ for (const track of tracks) for (const category of categories) {
   })).length;
   const selfComparisonRows = category === 'timeline' ? items.filter(item => {
     const parts = String(item[0] || '').split(/[・／/]/u).map(part => part.trim()).filter(Boolean);
-    const normalize = value => value.normalize('NFKC').replace(/\\s+/gu, '');
+    const normalize = value => value.normalize('NFKC').replace(/\s+/gu, '');
     return parts.some((part, index) => parts.slice(index + 1).some(other => normalize(part) === normalize(other)));
   }).length : 0;
-  const strayHazardTerms = category === 'sequence' ? items.filter(item => item.some(value => typeof value === 'string' && /\\bhazard\\b/i.test(value))).length : 0;
+  const strayHazardTerms = category === 'sequence' ? items.filter(item => item.some(value => typeof value === 'string' && /\bhazard\b/i.test(value))).length : 0;
   total += items.length;
   if (duplicateTitles || duplicateRows || tagDuplicates || repeatedSentenceRows || selfComparisonRows || strayHazardTerms) {
     throw new Error(`${track}.${category}: quality check failed (duplicate title/row/tag, repeated sentence, self-comparison, or stray hazard term)`);
