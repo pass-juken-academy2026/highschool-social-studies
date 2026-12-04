@@ -441,7 +441,7 @@ if(["people","laws","timeline","sequence"].includes(mode)){
      ["ロマノフ朝",/ロマノフ朝/],["サファヴィー朝",/サファヴィー朝/],["マケドニア王国",/マケドニア王国/]
    ];
    for(const [label,re] of dynasties)if(re.test(primary))return label;
-   for(const [label,re] of dynastiesif(re.test(text))return label;
+   for(const [label,re] of dynasties)if(re.test(text))return label;
    return "王朝・国家（その他）";
  };
  const geographicPlace=card=>{
@@ -461,7 +461,7 @@ if(["people","laws","timeline","sequence"].includes(mode)){
      ["極地",/南極|北極|グリーンランド/]
    ];
    for(const [label,re] of regions)if(re.test(primary))return label;
-   for(const [label,re] of regionsif(re.test(text))return label;
+   for(const [label,re] of regions)if(re.test(text))return label;
    return /世界|地球規模|国際|グローバル|複数地域/.test(text)?"世界・地域横断":"場所未分類";
  };
  const facetValue=card=>{
