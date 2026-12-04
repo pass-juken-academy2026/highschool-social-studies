@@ -423,7 +423,8 @@ if(["people","laws","timeline","sequence"].includes(mode)){
    return "時代未分類";
  };
  const worldDynasty=card=>{
-   const primary=card.querySelector("h3")?.textContent||"";\n   const text=facetText(card);
+   const primary=card.querySelector("h3")?.textContent||"";
+   const text=facetText(card);
    const dynasties=[
      ["殷・商王朝",/殷王朝|商王朝|殷（商）/],["周王朝",/周王朝|西周|東周/],["秦王朝",/秦王朝|秦の始皇帝|秦朝/],
      ["漢王朝",/漢王朝|前漢|後漢|漢朝/],["隋王朝",/隋王朝|隋朝/],["唐王朝",/唐王朝|唐朝/],["宋王朝",/宋王朝|北宋|南宋|宋朝/],
@@ -443,7 +444,8 @@ if(["people","laws","timeline","sequence"].includes(mode)){
    return "王朝・国家（その他）";
  };
  const geographicPlace=card=>{
-   const primary=card.querySelector("h3")?.textContent||"";\n   const text=facetText(card);
+   const primary=card.querySelector("h3")?.textContent||"";
+   const text=facetText(card);
    const regions=[
      ["東アジア",/東アジア|日本|中国|朝鮮|韓国|北朝鮮|台湾|モンゴル|香港|マカオ/],
      ["東南アジア",/東南アジア|ASEAN|インドネシア|マレーシア|シンガポール|タイ|ベトナム|フィリピン|ミャンマー|カンボジア|ラオス|ブルネイ|東ティモール/],
