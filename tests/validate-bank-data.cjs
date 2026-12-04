@@ -5,78 +5,78 @@ const tracks = ["geo","jhist","whist","ethics","politics","integrated"];
 const categories = ["people","laws","timeline","sequence"];
 const expected = {
   "geo": {
-    "people": 275,
-    "laws": 237,
-    "timeline": 260,
-    "sequence": 258
+    "people": 67,
+    "laws": 37,
+    "timeline": 60,
+    "sequence": 58
   },
   "jhist": {
-    "people": 292,
-    "laws": 241,
-    "timeline": 258,
-    "sequence": 259
+    "people": 84,
+    "laws": 41,
+    "timeline": 58,
+    "sequence": 59
   },
   "whist": {
-    "people": 299,
-    "laws": 252,
-    "timeline": 274,
+    "people": 91,
+    "laws": 52,
+    "timeline": 74,
     "sequence": 259
   },
   "ethics": {
-    "people": 252,
-    "laws": 242,
+    "people": 44,
+    "laws": 42,
     "timeline": 260,
-    "sequence": 256
+    "sequence": 56
   },
   "politics": {
-    "people": 253,
+    "people": 45,
     "laws": 242,
-    "timeline": 257,
+    "timeline": 57,
     "sequence": 258
   },
   "integrated": {
-    "people": 266,
-    "laws": 258,
+    "people": 58,
+    "laws": 58,
     "timeline": 257,
-    "sequence": 262
+    "sequence": 62
   }
 };
 const generatedExpected = {
   "geo": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   },
   "jhist": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   },
   "whist": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   },
   "ethics": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   },
   "politics": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   },
   "integrated": {
-    "people": 208,
-    "laws": 200,
-    "timeline": 200,
-    "sequence": 200
+    "people": 0,
+    "laws": 0,
+    "timeline": 0,
+    "sequence": 0
   }
 };
 const context = vm.createContext({});
@@ -108,4 +108,4 @@ for (const track of tracks) {
     console.log(`${track}.${category}: ${items.length} entries; ${generated} comparison entries OK`);
   }
 }
-console.log('All 24 study banks validated: exactly 200 new comparison entries per category, no duplicate titles/rows/tags.');
+console.log('All 24 study banks validated: auto-generated comparison cards excluded; no duplicate titles/rows/tags.');
