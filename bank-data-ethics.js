@@ -4,6 +4,7 @@ Object.assign(BANK.ethics, {"people":[["ソクラテス","古代ギリシア","�
 /* Remove automatically paired comparison cards that mix unrelated concepts. */
 for (const key of ["people", "laws", "timeline", "sequence"]) {
   if (Array.isArray(BANK.ethics[key])) {
-    BANK.ethics[key] = BANK.ethics[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[0] ?? "")));
+    const titleIndex = key === "timeline" ? 1 : 0;
+    BANK.ethics[key] = BANK.ethics[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[titleIndex] ?? "")));
   }
 }
