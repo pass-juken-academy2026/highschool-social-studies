@@ -28,7 +28,34 @@ BANK.forEach((q,i)=>q.push(SOCIAL_BASIC_QUESTION_INDICES.includes(i)?1:2));
 const ADVANCED_SOCIAL_QUESTIONS=[["【応用・地理統計】A地域の人口は400万人、年間輸出額は80億ドル。B地域の人口は200万人、年間輸出額は60億ドルである。人口1人当たりの輸出額が大きいのは？",["A地域","同じ","B地域","人口だけでは比較できない"],2,"Aは80億÷400万人＝1人当たり2000ドル、Bは60億÷200万人＝3000ドル。総額ではなく人口当たりに直すとB地域が大きい。",3],["【応用・地理】山地の風上側で湿った空気が上昇して雨を降らせ、風下側で乾燥しやすくなる現象を説明する要因として最も適切なのは？",["海流が山地を越えて移動するため","風下側では太陽光が届かないため","地球の自転が止まるため","上昇時の冷却・凝結と、下降時の昇温・乾燥"],3,"湿った空気は斜面を上昇すると膨張・冷却して水蒸気が凝結しやすい。山を越えた空気は下降時に昇温し、相対湿度が下がって乾燥しやすい。",3],["【応用・歴史資料】工場労働者の日記には長時間労働が記され、工場主の報告書には生産量の増加が強調されていた。この2資料から導く判断として最も適切なのは？",["どちらか一方が必ず虚偽である","生産量が増えたので全労働者の生活も改善した","2資料が異なる観点を示すため、歴史資料として使えない","作成者の立場と記録の目的を踏まえ、労働条件と生産の両面を追加資料で確かめる"],3,"日記と報告書は異なる立場・目的を持つ。生産の増加だけで生活改善を断定せず、賃金・労働時間・対象者などを他資料で確認する。",3],["【応用・歴史】ある地域で鉄道が開通した後、工場への原料輸送が容易になり、工場周辺に人口が集まり始めた。この変化を説明する因果関係として最も適切なのは？",["鉄道の開通が輸送費や移動時間を下げ、工業立地と雇用・人口移動に影響した可能性がある","人口が増えたため、過去の鉄道開通が起きた","鉄道が開通すれば、必ず全産業が同じ割合で発展する","工場周辺の人口増加だけで、鉄道が唯一の原因と証明できる"],0,"交通網の整備は原料・製品の輸送や通勤を変え、工業立地や人口移動に影響しうる。ただし、政策・資源・市場など他の要因も検討する。",3],["【応用・経済】ある商品の需要が増加し、供給曲線は変化しないとする。他の条件が一定のとき、均衡価格と均衡取引量はどうなる？",["価格は下がり、取引量は増える","価格は上がり、取引量も増える","価格も取引量も下がる","価格は変わらず、取引量だけ減る"],1,"需要曲線が右へ移動し、供給曲線が同じなら、新しい均衡では価格と取引量がともに上昇する。",3],["【応用・経済】名目賃金が前年より2％上昇した一方、物価水準が4％上昇した。ほかの条件が同じなら、実質的な購買力について最も適切なのは？",["上昇した","変化しない","おおむね低下した","名目賃金の上昇率だけで判断できるため、物価は関係ない"],2,"賃金の伸び2％より物価の上昇4％の方が大きいため、買える財・サービスの量はおおむね減少する。",3],["【応用・政治】衆議院で内閣不信任決議案が可決された場合、日本国憲法の規定に沿った内閣の対応は？",["10日以内に衆議院が解散されなければ、内閣は総辞職する","必ず内閣総理大臣だけが辞職する","参議院が必ず解散する","内閣は何も対応する必要がない"],0,"憲法69条では、衆議院で不信任決議案が可決（または信任決議案が否決）された場合、10日以内に衆議院が解散されない限り内閣は総辞職する。",3],["【応用・公民】ある自治体が新しい条例案を検討している。住民の意見を反映しつつ、議会による審議・議決という仕組みを保つ方法として最も適切なのは？",["意見募集の結果だけで条例を成立させ、議会の議決を省く","住民の意見募集や公聴会を行い、提出された意見も踏まえて議会が審議・議決する","一部の住民だけに内容を知らせ、議会には報告しない","条例案を行政の内部決定だけで恒久的に成立させる"],1,"住民参加の機会を設けることと、条例を議会が審議・議決する制度は両立する。意見募集は議会の役割を置き換えるものではない。",3]];
 ADVANCED_SOCIAL_QUESTIONS.forEach(q=>BANK.push(q));
 function takeUnseenSocialBasicQuestions(count){const key="hsSocialBasicQuestionQueue";const pool=SOCIAL_BASIC_QUESTION_INDICES.filter(i=>i>=0&&i<BANK.length);const shuffle=a=>{const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};let remaining=pool.slice();try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(Array.isArray(saved)){const valid=[...new Set(saved.filter(i=>pool.includes(i)))];if(valid.length)remaining=valid;}}catch(e){}if(!remaining.length)remaining=pool.slice();const selected=shuffle(remaining).slice(0,count);const next=remaining.filter(i=>!selected.includes(i));try{if(next.length)localStorage.setItem(key,JSON.stringify(next));else localStorage.removeItem(key);}catch(e){}return selected.map(i=>BANK[i]);}function start(list=null,review=false){stopCommonExamTimer();const mode=$("mode").value;let source=list||BANK;if(!list&&mode==="basic")source=takeUnseenSocialBasicQuestions(6);if(!list&&mode==="level")source=takeUnseenDifficultyQuestions(Number($("difficulty").value),10);if(!list&&mode==="common")source=COMMON_TEST;if(!list&&mode==="mock")source=takeUnseenBankQuestions(20);questions=(!list&&mode==="common")?[...source]:(()=>{const a=[...source];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;})();if(!list&&mode==="mock")questions=questions.slice(0,20);if(!questions.length)questions=[...BANK];idx=0;answers=[];locked=false;reviewOnly=review;$("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("pdfExportControls").classList.remove("hidden");render();if(!list&&mode==="common")startCommonExamTimer()}
-function render(){const q=questions[idx];locked=false;$("counter").textContent=(idx+1)+" / "+questions.length;$("scoreLive").textContent="回答済み "+answers.filter(a=>a&&a.selected!==undefined).length+"問";$("bar").style.width=(idx/questions.length*100)+"%";const qel=$("question");let st=$("commonStimulus");if(!st){st=document.createElement("section");st.id="commonStimulus";st.className="panel";qel.parentNode.insertBefore(st,qel);}const cm=$("mode").value==="common";st.style.display=cm?"block":"none";const stimulus=COMMON_STIMULI[q[4]??0]||COMMON_STIMULI[0];st.innerHTML=cm?"<h3>"+stimulus.title+"</h3><p>"+stimulus.text+"</p>"+stimulus.table:"";$("question").textContent=q[0];$("choices").innerHTML="";q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=["A","B","C","D"][i]+"．"+t;b.addEventListener("click",()=>{if(locked)return;answers[idx]={selected:i};[...$("choices").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});$("choices").appendChild(b)});$("feedback").classList.add("hidden");$("feedback").textContent="";$("check").disabled=false;$("next").disabled=true;$("next").textContent=idx===questions.length-1?"結果を見る":"次の問題 →"}
+function renderCommonStimulus(element,stimulus){
+ element.replaceChildren();
+ if(!stimulus)return;
+ const heading=document.createElement("h3");
+ heading.textContent=String(stimulus.title??"");
+ const paragraph=document.createElement("p");
+ paragraph.textContent=String(stimulus.text??"");
+ element.append(heading,paragraph);
+ const parsed=new DOMParser().parseFromString(String(stimulus.table??""),"text/html");
+ const sourceTable=parsed.body.querySelector("table");
+ if(sourceTable){
+  const table=document.createElement("table");
+  sourceTable.querySelectorAll("tr").forEach(sourceRow=>{
+   const row=document.createElement("tr");
+   sourceRow.querySelectorAll("th,td").forEach(sourceCell=>{
+    const cell=document.createElement(sourceCell.tagName.toLowerCase());
+    cell.textContent=sourceCell.textContent||"";
+    row.appendChild(cell);
+   });
+   table.appendChild(row);
+  });
+  element.appendChild(table);
+ }else{
+  const note=parsed.body.textContent.trim();
+  if(note){const supplemental=document.createElement("p");supplemental.textContent=note;element.appendChild(supplemental);}
+ }
+}
+function render(){const q=questions[idx];locked=false;$("counter").textContent=(idx+1)+" / "+questions.length;$("scoreLive").textContent="回答済み "+answers.filter(a=>a&&a.selected!==undefined).length+"問";$("bar").style.width=(idx/questions.length*100)+"%";const qel=$("question");let st=$("commonStimulus");if(!st){st=document.createElement("section");st.id="commonStimulus";st.className="panel";qel.parentNode.insertBefore(st,qel);}const cm=$("mode").value==="common";st.style.display=cm?"block":"none";const stimulus=COMMON_STIMULI[q[4]??0]||COMMON_STIMULI[0];if(cm){renderCommonStimulus(st,stimulus);}else{st.replaceChildren();}$("question").textContent=q[0];$("choices").innerHTML="";q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=["A","B","C","D"][i]+"．"+t;b.addEventListener("click",()=>{if(locked)return;answers[idx]={selected:i};[...$("choices").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});$("choices").appendChild(b)});$("feedback").classList.add("hidden");$("feedback").textContent="";$("check").disabled=false;$("next").disabled=true;$("next").textContent=idx===questions.length-1?"結果を見る":"次の問題 →"}
 $("start").addEventListener("click",()=>start());
 $("check").addEventListener("click",()=>{if(locked)return;if(!answers[idx]||answers[idx].selected===undefined){$("feedback").textContent="選択肢を選んでね。";$("feedback").classList.remove("hidden");return}locked=true;const q=questions[idx],a=answers[idx];a.correct=a.selected===q[2];[...$("choices").children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===a.selected&&i!==q[2])b.classList.add("wrong")});$("feedback").textContent=(a.correct?"正解！":"不正解。正解は "+["A","B","C","D"][q[2]]+"。")+" "+q[3];$("feedback").classList.remove("hidden");$("check").disabled=true;$("next").disabled=false;$("scoreLive").textContent="現在 "+answers.filter(x=>x&&x.correct).length+"問正解"});
 $("next").addEventListener("click",()=>{if(idx<questions.length-1){idx++;render()}else finish()});
@@ -44,7 +71,7 @@ async function copyPracticeText(kind) {
   }
   const modeNow = $("mode").value;
   const title = document.querySelector("h1")?.textContent || "演習";
-  const toPlainText = html => { const box = document.createElement("div"); box.innerHTML = String(html || ""); return (box.textContent || "").trim(); };
+  const toPlainText = html => (new DOMParser().parseFromString(String(html || ""), "text/html").body.textContent || "").trim();
   let lastStimulus = "";
   const questionText = questions.map((q, i) => {
     let material = "";
