@@ -4,6 +4,7 @@ Object.assign(BANK.jhist, {"people":[["伊藤博文","明治時代","初代内�
 /* Remove automatically paired comparison cards that mix unrelated concepts. */
 for (const key of ["people", "laws", "timeline", "sequence"]) {
   if (Array.isArray(BANK.jhist[key])) {
-    BANK.jhist[key] = BANK.jhist[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[0] ?? "")));
+    const titleIndex = key === "timeline" ? 1 : 0;
+    BANK.jhist[key] = BANK.jhist[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[titleIndex] ?? "")));
   }
 }
