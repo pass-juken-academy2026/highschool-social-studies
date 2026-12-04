@@ -567,7 +567,7 @@ if(["people","laws","timeline","sequence"].includes(mode)){
      const first=document.createElement("option");first.value="";first.textContent=region?"国を選択":"先に六大州を選択";countrySelect.appendChild(first);
      for(const v of available){const option=document.createElement("option");option.value=v;option.textContent=v;countrySelect.appendChild(option);}
      countrySelect.disabled=!region;
-     if(country&&!available.includes(country))countrySelect.value="";
+     if(country&&available.includes(country))countrySelect.value=country;
      let shown=0;
      classified.forEach(x=>{
        const hit=(!region||x.region===region)&&(!country||x.country===country)&&(!q||normalizeSearch(x.card.innerText||x.card.textContent).includes(q));
