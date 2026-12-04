@@ -4,6 +4,7 @@ Object.assign(BANK.whist, {"people":[["ナポレオン","フランス","フラ�
 /* Remove automatically paired comparison cards that mix unrelated concepts. */
 for (const key of ["people", "laws", "timeline", "sequence"]) {
   if (Array.isArray(BANK.whist[key])) {
-    BANK.whist[key] = BANK.whist[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[0] ?? "")));
+    const titleIndex = key === "timeline" ? 1 : 0;
+    BANK.whist[key] = BANK.whist[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[titleIndex] ?? "")));
   }
 }
