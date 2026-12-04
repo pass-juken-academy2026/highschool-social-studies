@@ -396,7 +396,69 @@ if(["people","laws","timeline","sequence"].includes(mode)){
  const row=$("stage").querySelector(".row");row.insertAdjacentElement("afterend",filterBar);
  const cards=Array.from($("stage").querySelectorAll("article.entry,article.event"));
  const facet=$("categoryFacet"),search=$("categorySearch"),count=$("categoryCount");
+ const facetText=card=>[card.querySelector("h3")?.textContent||"",card.querySelector(".year")?.textContent||"",card.innerText||card.textContent||""].join(" ");
+ const japaneseEra=card=>{
+   const text=facetText(card);
+   const explicit=[
+     ["旧石器・縄文時代",/旧石器|縄文/],["弥生時代",/弥生/],["古墳時代",/古墳/],["飛鳥時代",/飛鳥/],
+     ["奈良時代",/奈良時代|平城京/],["平安時代",/平安時代|平安京/],["鎌倉時代",/鎌倉時代|鎌倉幕府/],
+     ["南北朝時代",/南北朝/],["室町時代",/室町時代|室町幕府/],["戦国時代",/戦国時代|戦国大名/],
+     ["安土桃山時代",/安土桃山|織豊政権/],["江戸時代",/江戸時代|江戸幕府|徳川幕府/],
+     ["幕末",/幕末|開国|大政奉還|王政復古/],["明治時代",/明治時代|明治維新|明治政府/],
+     ["大正時代",/大正時代|大正デモクラシー/],["昭和時代（戦前）",/昭和.*戦前|満州事変|日中戦争|太平洋戦争|国家総動員法/],
+     ["昭和時代（戦後）",/昭和.*戦後|戦後改革|高度経済成長/],["平成・令和",/平成|令和/]
+   ];
+   for(const [label,re] of explicit)if(re.test(text))return label;
+   if(mode==="timeline"){
+     const raw=(card.querySelector(".year")?.textContent||"").replace(/,/g,"");
+     const m=raw.match(/(紀元前\s*)?(\d{1,4})/);
+     if(m){const n=Number(m[2]),bce=!!m[1];if(bce)return n>=1000?"旧石器・縄文時代":"弥生時代";if(n<250)return "弥生時代";if(n<593)return "古墳時代";if(n<710)return "飛鳥時代";if(n<794)return "奈良時代";if(n<1185)return "平安時代";if(n<1333)return "鎌倉時代";if(n<1467)return "室町時代";if(n<1573)return "戦国時代";if(n<1603)return "安土桃山時代";if(n<1868)return "江戸時代";if(n<1912)return "明治時代";if(n<1926)return "大正時代";if(n<1945)return "昭和時代（戦前）";if(n<1989)return "昭和時代（戦後）";return "平成・令和";}
+   }
+   const y=text.match(/(\d{3,4})年/);if(y){const n=Number(y[1]);if(n<250)return "弥生時代";if(n<593)return "古墳時代";if(n<710)return "飛鳥時代";if(n<794)return "奈良時代";if(n<1185)return "平安時代";if(n<1333)return "鎌倉時代";if(n<1467)return "室町時代";if(n<1573)return "戦国時代";if(n<1603)return "安土桃山時代";if(n<1868)return "江戸時代";if(n<1912)return "明治時代";if(n<1926)return "大正時代";if(n<1945)return "昭和時代（戦前）";if(n<1989)return "昭和時代（戦後）";return "平成・令和";}
+   return "時代未分類";
+ };
+ const worldDynasty=card=>{
+   const text=facetText(card);
+   const dynasties=[
+     ["殷・商王朝",/殷王朝|商王朝|殷（商）/],["周王朝",/周王朝|西周|東周/],["秦王朝",/秦王朝|秦の始皇帝|秦朝/],
+     ["漢王朝",/漢王朝|前漢|後漢|漢朝/],["隋王朝",/隋王朝|隋朝/],["唐王朝",/唐王朝|唐朝/],["宋王朝",/宋王朝|北宋|南宋|宋朝/],
+     ["元王朝",/元王朝|元朝/],["明王朝",/明王朝|明朝/],["清王朝",/清王朝|清朝/],
+     ["アケメネス朝",/アケメネス朝/],["パルティア",/パルティア/],["ササン朝",/ササン朝/],["ウマイヤ朝",/ウマイヤ朝/],
+     ["アッバース朝",/アッバース朝/],["ファーティマ朝",/ファーティマ朝/],["セルジューク朝",/セルジューク朝/],
+     ["アイユーブ朝",/アイユーブ朝/],["マムルーク朝",/マムルーク朝/],["オスマン帝国",/オスマン帝国/],
+     ["サファヴィー朝",/サファヴィー朝/],["マウリヤ朝",/マウリヤ朝/],["クシャーナ朝",/クシャーナ朝/],
+     ["グプタ朝",/グプタ朝/],["ムガル帝国",/ムガル帝国/],["プトレマイオス朝",/プトレマイオス朝/],
+     ["セレウコス朝",/セレウコス朝/],["ローマ帝国",/ローマ帝国|ローマ皇帝|ローマ帝政/],
+     ["ビザンツ帝国",/ビザンツ帝国|東ローマ帝国/],["フランク王国",/フランク王国/],["カロリング朝",/カロリング朝/],
+     ["神聖ローマ帝国",/神聖ローマ帝国/],["ハプスブルク家",/ハプスブルク家|ハプスブルク朝/],
+     ["ブルボン朝",/ブルボン朝/],["テューダー朝",/テューダー朝/],["スチュアート朝",/スチュアート朝/],
+     ["ロマノフ朝",/ロマノフ朝/],["サファヴィー朝",/サファヴィー朝/],["マケドニア王国",/マケドニア王国/]
+   ];
+   for(const [label,re] of dynasties)if(re.test(text))return label;
+   return "王朝・国家（その他）";
+ };
+ const geographicPlace=card=>{
+   const text=facetText(card);
+   const regions=[
+     ["東アジア",/東アジア|日本|中国|朝鮮|韓国|北朝鮮|台湾|モンゴル|香港|マカオ/],
+     ["東南アジア",/東南アジア|ASEAN|インドネシア|マレーシア|シンガポール|タイ|ベトナム|フィリピン|ミャンマー|カンボジア|ラオス|ブルネイ|東ティモール/],
+     ["南アジア",/南アジア|インド|パキスタン|バングラデシュ|スリランカ|ネパール|ブータン|モルディブ/],
+     ["中央アジア",/中央アジア|カザフスタン|ウズベキスタン|キルギス|タジキスタン|トルクメニスタン/],
+     ["西アジア",/西アジア|中東|アラブ|イラン|イラク|トルコ|サウジアラビア|シリア|イスラエル|ヨルダン|レバノン|イエメン|カタール|クウェート|UAE/],
+     ["ヨーロッパ",/ヨーロッパ|欧州|イギリス|フランス|ドイツ|イタリア|スペイン|ポルトガル|オランダ|ベルギー|スイス|スウェーデン|ノルウェー|フィンランド|ポーランド|ギリシャ|ロシア|ウクライナ/],
+     ["アフリカ",/アフリカ|サハラ|サヘル|ナイル|コンゴ|ナイジェリア|ケニア|エチオピア|南アフリカ|エジプト|モロッコ/],
+     ["北アメリカ",/北アメリカ|北米|アメリカ合衆国|米国|カナダ|メキシコ/],
+     ["南アメリカ",/南アメリカ|南米|ブラジル|アルゼンチン|チリ|ペルー|アンデス|アマゾン/],
+     ["オセアニア",/オセアニア|オーストラリア|ニュージーランド|太平洋諸島|メラネシア|ミクロネシア|ポリネシア/],
+     ["極地",/南極|北極|グリーンランド/]
+   ];
+   for(const [label,re] of regions)if(re.test(text))return label;
+   return /世界|地球規模|国際|グローバル|複数地域/.test(text)?"世界・地域横断":"場所未分類";
+ };
  const facetValue=card=>{
+   if(active.id==="jhist")return japaneseEra(card);
+   if(active.id==="whist")return worldDynasty(card);
+   if(active.id==="geo")return geographicPlace(card);
    if(mode==="timeline"){const y=(card.querySelector(".year")?.textContent||"").match(/\d{3,4}/);return y?Math.floor(Number(y[0])/100)*100+"年代":"年代不明";}
    const tag=card.querySelector(".tag");if(tag)return tag.textContent.trim();
    const text=card.innerText||card.textContent||"";
