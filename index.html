@@ -474,10 +474,118 @@ if(["people","laws","timeline","sequence"].includes(mode)){
    const groups=["先史","古代","中世","近世","近代","現代","東アジア","西アジア","南アジア","東南アジア","ヨーロッパ","アフリカ","アメリカ","政治","経済","文化","外交","地理"];
    return groups.find(g=>text.includes(g))||"その他";
  };
- const facets=[...new Set(cards.map(facetValue).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ja"));
- facets.forEach(v=>{const label=document.createElement("label");label.style.cssText="display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer";const cb=document.createElement("input");cb.type="checkbox";cb.value=v;label.append(cb,document.createTextNode(v));facet.appendChild(label);});
- const apply=()=>{const q=normalizeSearch(search.value),fs=[...facet.querySelectorAll("input:checked")].map(x=>x.value);let shown=0;cards.forEach(card=>{const hit=(!q||normalizeSearch(card.innerText||card.textContent).includes(q))&&(!fs.length||fs.includes(facetValue(card)));card.hidden=!hit;if(hit)shown++;});count.textContent=shown+" / "+cards.length+" 件を表示"+(shown===0?"（一致する項目がありません。検索語や分類を変えるか「解除」を押してください）":"");};
- search.addEventListener("input",apply);facet.addEventListener("change",apply);facet.querySelectorAll("input").forEach(cb=>cb.addEventListener("change",apply));$("clearCategoryFilter").onclick=()=>{search.value="";facet.querySelectorAll("input").forEach(cb=>cb.checked=false);apply();search.focus();};apply();
+ if(active.id==="whist"){
+   const countryRules=[
+     ["日本","アジア",/日本|日清|日露|日中戦争|明治維新/],
+     ["中国","アジア",/中国|中華|清朝|清王朝|明朝|明王朝|漢王朝|秦王朝|唐王朝|宋王朝|元王朝|周王朝|殷王朝|商王朝|三国時代|孫文|辛亥革命|アヘン戦争/],
+     ["インド","アジア",/インド|インド亜大陸|マウリヤ朝|グプタ朝|ムガル帝国|アショーカ|ガンディー|バラモン|ヴェーダ/],
+     ["パキスタン","アジア",/パキスタン|インダス文明/],
+     ["バングラデシュ","アジア",/バングラデシュ/],
+     ["ネパール","アジア",/ネパール/],
+     ["スリランカ","アジア",/スリランカ/],
+     ["アフガニスタン","アジア",/アフガニスタン/],
+     ["モンゴル","アジア",/モンゴル|チンギス・ハン|元朝|モンゴル帝国/],
+     ["イラン","アジア",/イラン|ペルシア|アケメネス朝|ササン朝|サファヴィー朝|パルティア/],
+     ["イラク","アジア",/イラク|メソポタミア|バビロン|アッバース朝|バグダード|シュメール|アッシリア/],
+     ["トルコ","アジア",/トルコ|オスマン帝国|セルジューク朝|アナトリア|小アジア/],
+     ["サウジアラビア","アジア",/サウジアラビア|アラビア半島|メッカ|メディナ|ムハンマド|ヒジャーズ/],
+     ["シリア","アジア",/シリア|ダマスクス|ウマイヤ朝/],
+     ["イスラエル・パレスチナ","アジア",/イスラエル|パレスチナ|イェルサレム|エルサレム|ユダヤ/],
+     ["ベトナム","アジア",/ベトナム|越南/],
+     ["タイ","アジア",/タイ|シャム/],
+     ["カンボジア","アジア",/カンボジア|クメール/],
+     ["ミャンマー","アジア",/ミャンマー|ビルマ/],
+     ["インドネシア","アジア",/インドネシア|ジャワ|スマトラ/],
+     ["マレーシア","アジア",/マレーシア|マラッカ/],
+     ["フィリピン","アジア",/フィリピン/],
+     ["朝鮮半島","アジア",/朝鮮|韓国|北朝鮮|高句麗|百済|新羅|高麗|李氏朝鮮/],
+     ["ギリシア","ヨーロッパ",/ギリシア|ギリシャ|アテネ|スパルタ|マケドニア|ヘレニズム|アレクサンドロス/],
+     ["イタリア","ヨーロッパ",/イタリア|ローマ帝国|ローマ共和政|ローマ皇帝|ポエニ戦争|カルタゴ.*ローマ/],
+     ["フランス","ヨーロッパ",/フランス|フランク王国|カロリング|ブルボン朝|ナポレオン|フランス革命/],
+     ["イギリス","ヨーロッパ",/イギリス|イングランド|英国|ピューリタン革命|名誉革命|テューダー朝|スチュアート朝/],
+     ["ドイツ","ヨーロッパ",/ドイツ|プロイセン|神聖ローマ帝国|ドイツ帝国|ビスマルク|ベルリン/],
+     ["スペイン","ヨーロッパ",/スペイン|カスティリャ|アラゴン/],
+     ["ポルトガル","ヨーロッパ",/ポルトガル/],
+     ["オランダ","ヨーロッパ",/オランダ|ネーデルラント|低地地方/],
+     ["オーストリア","ヨーロッパ",/オーストリア|ハプスブルク/],
+     ["ロシア","ヨーロッパ",/ロシア|ソ連|ソビエト|ロマノフ朝|モスクワ/],
+     ["ポーランド","ヨーロッパ",/ポーランド/],
+     ["チェコ","ヨーロッパ",/チェコ|ボヘミア/],
+     ["スウェーデン","ヨーロッパ",/スウェーデン/],
+     ["デンマーク","ヨーロッパ",/デンマーク/],
+     ["ノルウェー","ヨーロッパ",/ノルウェー/],
+     ["エジプト","アフリカ",/エジプト|ナイル|ファラオ|プトレマイオス朝/],
+     ["チュニジア","アフリカ",/チュニジア|カルタゴ/],
+     ["モロッコ","アフリカ",/モロッコ/],
+     ["アルジェリア","アフリカ",/アルジェリア/],
+     ["エチオピア","アフリカ",/エチオピア|アクスム/],
+     ["ガーナ","アフリカ",/ガーナ王国|ガーナ帝国/],
+     ["マリ","アフリカ",/マリ帝国|マンサ・ムーサ/],
+     ["ナイジェリア","アフリカ",/ナイジェリア/],
+     ["南アフリカ","アフリカ",/南アフリカ|アパルトヘイト|ネルソン・マンデラ/],
+     ["コンゴ","アフリカ",/コンゴ/],
+     ["アメリカ合衆国","北アメリカ",/アメリカ合衆国|アメリカ独立|米国|南北戦争|合衆国憲法|アメリカ大陸.*独立/],
+     ["メキシコ","北アメリカ",/メキシコ|アステカ|マヤ文明/],
+     ["カナダ","北アメリカ",/カナダ/],
+     ["キューバ","北アメリカ",/キューバ/],
+     ["ブラジル","南アメリカ",/ブラジル/],
+     ["アルゼンチン","南アメリカ",/アルゼンチン/],
+     ["ペルー","南アメリカ",/ペルー|インカ帝国/],
+     ["チリ","南アメリカ",/チリ/],
+     ["オーストラリア","オセアニア",/オーストラリア/],
+     ["ニュージーランド","オセアニア",/ニュージーランド|マオリ/]
+   ];
+   const countryOf=card=>{
+     const text=facetText(card);
+     for(const [country,region,re] of countryRules)if(re.test(text))return {country,region};
+     const broad=[
+       ["アジア",/アジア|イスラーム世界|東アジア|東南アジア|南アジア|西アジア|中央アジア/],
+       ["ヨーロッパ",/ヨーロッパ|欧州|中世西欧|近代欧州|地中海世界|西ヨーロッパ/],
+       ["アフリカ",/アフリカ|サハラ|サヘル/],
+       ["北アメリカ",/北アメリカ|北米/],
+       ["南アメリカ",/南アメリカ|南米|ラテンアメリカ/],
+       ["オセアニア",/オセアニア|太平洋諸島/]
+     ];
+     for(const [region,re] of broad)if(re.test(text))return {country:"複数国・地域横断",region};
+     return {country:"複数国・地域横断",region:""};
+   };
+   const regionSelect=document.createElement("select");
+   regionSelect.id="worldRegionSelect";
+   regionSelect.setAttribute("aria-label","六大州を選択");
+   regionSelect.innerHTML='<option value="">六大州を選択</option>'+["アジア","ヨーロッパ","アフリカ","北アメリカ","南アメリカ","オセアニア"].map(v=>'<option value="'+v+'">'+v+'</option>').join("");
+   const countrySelect=document.createElement("select");
+   countrySelect.id="worldCountrySelect";
+   countrySelect.setAttribute("aria-label","国を選択");
+   countrySelect.disabled=true;
+   countrySelect.innerHTML='<option value="">先に六大州を選択</option>';
+   facet.replaceChildren(regionSelect,countrySelect);
+   const classified=cards.map(card=>({card,...countryOf(card)}));
+   const applyWorld=()=>{
+     const region=regionSelect.value,country=countrySelect.value,q=normalizeSearch(search.value);
+     const available=[...new Set(classified.filter(x=>x.region===region).map(x=>x.country))].sort((a,b)=>a.localeCompare(b,"ja"));
+     countrySelect.replaceChildren();
+     const first=document.createElement("option");first.value="";first.textContent=region?"国を選択":"先に六大州を選択";countrySelect.appendChild(first);
+     for(const v of available){const option=document.createElement("option");option.value=v;option.textContent=v;countrySelect.appendChild(option);}
+     countrySelect.disabled=!region;
+     if(country&&!available.includes(country))countrySelect.value="";
+     let shown=0;
+     classified.forEach(x=>{
+       const hit=(!region||x.region===region)&&(!country||x.country===country)&&(!q||normalizeSearch(x.card.innerText||x.card.textContent).includes(q));
+       x.card.hidden=!hit;if(hit)shown++;
+     });
+     count.textContent=shown+" / "+cards.length+" 件を表示"+(!region?"（六大州を選ぶと国を選択できます）":!country?"（"+region+"の国を選択できます）":"（"+region+" ＞ "+country+"）");
+   };
+   regionSelect.addEventListener("change",()=>{countrySelect.value="";applyWorld();});
+   countrySelect.addEventListener("change",applyWorld);
+   search.addEventListener("input",applyWorld);
+   $("clearCategoryFilter").onclick=()=>{search.value="";regionSelect.value="";countrySelect.value="";applyWorld();search.focus();};
+   applyWorld();
+ }else{
+   const facets=[...new Set(cards.map(facetValue).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ja"));
+   facets.forEach(v=>{const label=document.createElement("label");label.style.cssText="display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer";const cb=document.createElement("input");cb.type="checkbox";cb.value=v;label.append(cb,document.createTextNode(v));facet.appendChild(label);});
+   const apply=()=>{const q=normalizeSearch(search.value),fs=[...facet.querySelectorAll("input:checked")].map(x=>x.value);let shown=0;cards.forEach(card=>{const hit=(!q||normalizeSearch(card.innerText||card.textContent).includes(q))&&(!fs.length||fs.includes(facetValue(card)));card.hidden=!hit;if(hit)shown++;});count.textContent=shown+" / "+cards.length+" 件を表示"+(shown===0?"（一致する項目がありません。検索語や分類を変えるか「解除」を押してください）":"");};
+   search.addEventListener("input",apply);facet.addEventListener("change",apply);facet.querySelectorAll("input").forEach(cb=>cb.addEventListener("change",apply));$("clearCategoryFilter").onclick=()=>{search.value="";facet.querySelectorAll("input").forEach(cb=>cb.checked=false);apply();search.focus();};apply();
+ }
 }
 $("menuBack").onclick=()=>{$("stage").classList.add("hide");$("menu").classList.remove("hide");};
 if(["mcq","tf","fill","mock","common"].includes(mode)){if($("rangeSelect"))$("rangeSelect").onchange=()=>renderQuiz(mode);renderQuiz(mode);}
