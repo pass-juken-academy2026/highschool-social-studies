@@ -4,6 +4,6 @@ Object.assign(BANK.integrated, {"people":[["ガンディー","歴史総合・公
 /* Remove automatically paired comparison cards that mix unrelated concepts. */
 for (const key of ["people", "laws", "timeline", "sequence"]) {
   if (Array.isArray(BANK.integrated[key])) {
-    BANK.integrated[key] = BANK.integrated[key].filter((item) => !/^(?:制度)?比較演習[：:]/.test(String(item?.[0] ?? "")));
+    BANK.integrated[key] = BANK.integrated[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[0] ?? "")));
   }
 }
