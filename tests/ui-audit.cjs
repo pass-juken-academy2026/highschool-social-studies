@@ -154,6 +154,28 @@ function cleanText(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
       } finally {
         await page.close();
       }
+      if (rel === 'index.html') {
+        await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        await page.locator('#tracks [data-track="whist"]').click();
+        await page.locator('#menu [data-mode="people"]').click();
+        const region = page.locator('#worldRegionSelect');
+        const country = page.locator('#worldCountrySelect');
+        if (await region.count() !== 1 || await country.count() !== 1) {
+          failures.push('World-history filter did not render both region and country selectors');
+        } else {
+          if (!(await country.isDisabled())) failures.push('World-history country selector should be disabled before a region is selected');
+          await region.selectOption({ label: 'アジア' });
+          if (await country.isDisabled()) failures.push('World-history country selector remained disabled after selecting Asia');
+          const options = await country.locator('option').allTextContents();
+          if (options.length < 2) failures.push('World-history Asia filter did not provide any country choices');
+          const selectedCountry = await country.locator('option').nth(1).getAttribute('value');
+          if (selectedCountry) {
+            await country.selectOption(selectedCountry);
+            const summary = await page.locator('#categoryCount').textContent().catch(() => '');
+            if (!summary || !summary.includes('件を表示')) failures.push('World-history country filter did not update its result summary');
+          }
+        }
+      }
       console.log('Audited ' + rel);
     }
   } finally {
