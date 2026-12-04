@@ -4,6 +4,7 @@ Object.assign(BANK.geo, {"people":[["サヘル","アフリカ","サハラ砂漠�
 /* Remove automatically paired comparison cards that mix unrelated concepts. */
 for (const key of ["people", "laws", "timeline", "sequence"]) {
   if (Array.isArray(BANK.geo[key])) {
-    BANK.geo[key] = BANK.geo[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[0] ?? "")));
+    const titleIndex = key === "timeline" ? 1 : 0;
+    BANK.geo[key] = BANK.geo[key].filter((item) => !/^(?:比較演習|制度比較演習|制度比較|比較|手順比較)[：:]/.test(String(item?.[titleIndex] ?? "")));
   }
 }
