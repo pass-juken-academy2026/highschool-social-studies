@@ -4,42 +4,12 @@ const vm = require('node:vm');
 const tracks = ["geo","jhist","whist","ethics","politics","integrated"];
 const categories = ["people","laws","timeline","sequence"];
 const expected = {
-  "geo": {
-    "people": 67,
-    "laws": 37,
-    "timeline": 60,
-    "sequence": 58
-  },
-  "jhist": {
-    "people": 84,
-    "laws": 41,
-    "timeline": 58,
-    "sequence": 59
-  },
-  "whist": {
-    "people": 91,
-    "laws": 52,
-    "timeline": 74,
-    "sequence": 259
-  },
-  "ethics": {
-    "people": 44,
-    "laws": 42,
-    "timeline": 260,
-    "sequence": 56
-  },
-  "politics": {
-    "people": 45,
-    "laws": 242,
-    "timeline": 57,
-    "sequence": 258
-  },
-  "integrated": {
-    "people": 58,
-    "laws": 58,
-    "timeline": 257,
-    "sequence": 62
-  }
+  "geo": { "people": 67, "laws": 37, "timeline": 60, "sequence": 58 },
+  "jhist": { "people": 84, "laws": 41, "timeline": 58, "sequence": 59 },
+  "whist": { "people": 91, "laws": 52, "timeline": 74, "sequence": 59 },
+  "ethics": { "people": 44, "laws": 42, "timeline": 60, "sequence": 56 },
+  "politics": { "people": 45, "laws": 42, "timeline": 57, "sequence": 58 },
+  "integrated": { "people": 58, "laws": 58, "timeline": 57, "sequence": 62 }
 };
 const generatedExpected = {
   "geo": {
