@@ -97,5 +97,8 @@ if (questions && stimuli) {
   for (let i = 0; i < stimuli.length; i++) if (counts.get(i) !== 5) errors.push('Stimulus ' + i + ' should have five questions.');
   if (genericPositions.some(n => n !== 5)) errors.push('Generic common-test answer positions should be balanced 5 per option.');
 }
+const sourceHtml = fs.readFileSync('index.html', 'utf8');
+const weakDistractors = ['資料の色だけ','政策名の長さ','担当者の好みだけ','工場と無関係な星座の記録','一日の天気だけ','企業名の文字数','広告の文字数','議会の建物の色だけ','利用者の意見を全て無視すること'];
+for (const phrase of weakDistractors) if (sourceHtml.includes(phrase)) errors.push('Weak common-test distractor remains: ' + phrase);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('Social studies common-test data OK: six tracks, 42 cases/192 questions, plus four linked generic stimuli.');
