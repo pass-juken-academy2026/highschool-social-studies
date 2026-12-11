@@ -203,6 +203,38 @@ if (questions && stimuli) {
   for (let i = 0; i < stimuli.length; i++) if (counts.get(i) !== 5) errors.push('Stimulus ' + i + ' should have five questions.');
   if (genericPositions.some(n => n !== 5)) errors.push('Generic common-test answer positions should be balanced 5 per option.');
 }
+
+const expectedGeneric = [
+  ['65歳以上の人口が総人口', '30%'],
+  ['資料Aから確実に読み取れる', '15〜64歳が人口の過半数を占める'],
+  ['資料Aだけでは判断できない', '将来の人口推移'],
+  ['年齢構成を踏まえた政策', '将来人口の推計や年齢層別の住民需要'],
+  ['0〜14歳と65歳以上', '42%'],
+  ['教育を選んだ人の割合', '40%'],
+  ['回答数が2番目に多い', '公共交通'],
+  ['資料Bから直接言える', '回答者の40%が教育を選んだ'],
+  ['資料Bを政策決定に使う際', '回答者の属性や調査方法も確認する'],
+  ['公共交通を選んだ回答者', '30%'],
+  ['教育と道路・公共施設', '45億円'],
+  ['福祉予算が総予算', '45%'],
+  ['資料Cから読み取れる', '福祉の配分額が4分野で最大'],
+  ['資料Cだけでは断定できない', '予算配分が住民の満足度を必ず高めること'],
+  ['その他の分野の予算', '10%'],
+  ['最も早く起きた出来事', '工場の設立'],
+  ['手紙から読み取れる', '経営者は輸送の改善を評価し、通勤に不便を感じる労働者もいた'],
+  ['労働者の生活への影響をさらに調べる', '当時の賃金・労働時間・通勤時間の記録'],
+  ['異なる立場の資料を比較する', '立場による見方の違いと共通点を確かめる'],
+  ['この手紙だけで', '一人の手紙だけでは全労働者について断定できない']
+];
+if (questions) {
+  for (const [i, [promptPart, expectedAnswer]] of expectedGeneric.entries()) {
+    const q = questions[i];
+    if (!q || !String(q[0]).includes(promptPart) || q[1]?.[q[2]] !== expectedAnswer) {
+      errors.push('Generic common-test answer mismatch at question ' + (i + 1));
+    }
+  }
+}
+
 const sourceHtml = fs.readFileSync('index.html', 'utf8');
 const weakDistractors = ['資料の色だけ','政策名の長さ','担当者の好みだけ','工場と無関係な星座の記録','一日の天気だけ','企業名の文字数','広告の文字数','議会の建物の色だけ','利用者の意見を全て無視すること'];
 for (const phrase of weakDistractors) if (sourceHtml.includes(phrase)) errors.push('Weak common-test distractor remains: ' + phrase);
