@@ -81,7 +81,7 @@ if (advancedSocial && baseBank) {
   const allPositions = [0, 0, 0, 0];
   for (const [i, q] of bank.entries()) {
     const label = 'social bank question ' + (i + 1);
-    const expectedLength = i < baseBank.length ? 5 : 4;
+    const expectedLength = i < baseBank.length ? 4 : 5;
     if (!Array.isArray(q) || q.length !== expectedLength) { errors.push(label + ': invalid record shape'); continue; }
     if (!Array.isArray(q[1]) || q[1].length !== 4 || q[1].some(x => typeof x !== 'string' || !x.trim())) errors.push(label + ': expected four non-empty options');
     if (!Number.isInteger(q[2]) || q[2] < 0 || q[2] > 3) errors.push(label + ': invalid answer index');
