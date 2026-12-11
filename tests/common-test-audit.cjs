@@ -52,6 +52,8 @@ for (const [i, match] of questionRecords.entries()) {
   if (options.length !== 4 || options.some(option => !option.trim())) errors.push('Track-specific question ' + (i + 1) + ': expected four non-empty options.');
   if (new Set(options).size !== options.length) errors.push('Track-specific question ' + (i + 1) + ': duplicate options.');
   if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) errors.push('Track-specific question ' + (i + 1) + ': answer index out of range.');
+  const statedAnswer = explanation.match(/正解は([A-D])/);
+  if (statedAnswer && answer !== statedAnswer[1].charCodeAt(0) - 65) errors.push('Track-specific question ' + (i + 1) + ': explanation answer label does not match answer index.');
   if (explanation.trim().length < 8) errors.push('Track-specific question ' + (i + 1) + ': missing or too-short explanation.');
 }
 const caseMatches = [...casesSource.matchAll(/makeSocialCase\("([^"]*)","([^"]*)",\s*"([^"]*)",\[/g)];
