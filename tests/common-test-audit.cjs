@@ -67,6 +67,28 @@ for (let i = 0; i < caseMatches.length; i++) {
   for (const q of qMatches) positions[Number(q[3])]++;
   if (Math.max(...positions) - Math.min(...positions) > 1) errors.push(match[1] + ': answer positions are imbalanced');
 }
+const contractStart = casesSource.indexOf('makeSocialCase("大問6・社会契約説と近代国家"');
+const contractEnd = contractStart >= 0 ? casesSource.indexOf(']),', contractStart) : -1;
+if (contractStart < 0 || contractEnd < 0) errors.push('Missing social-contract ethics case.');
+else {
+  const contractSource = casesSource.slice(contractStart, contractEnd);
+  const contractQuestions = [...contractSource.matchAll(/makeSocialQuestion\("([^"]*)",\s*\[([^\]]*)\],\s*(\d+),\s*"([^"]*)"/g)];
+  const expectedContract = [
+    ['ホッブズが社会契約', '安全と平和を保つため、強い主権者に権限を委ねること'],
+    ['ロックの政治思想', '生命・自由・財産などの自然権を政府が守ること'],
+    ['ルソーの一般意志', '共同体全体の共通利益を目指す意志'],
+    ['三者の社会契約説', '自然状態・権利・主権の考え方の違いを比べる']
+  ];
+  if (contractQuestions.length !== expectedContract.length) errors.push('Social-contract case should contain four questions.');
+  for (const [i, [promptPart, answerPart]] of expectedContract.entries()) {
+    const q = contractQuestions[i];
+    const options = q ? [...q[2].matchAll(/"([^"]*)"/g)].map(x => x[1]) : [];
+    if (!q || !q[1].includes(promptPart) || options[Number(q[3])] !== answerPart) {
+      errors.push('Social-contract answer mismatch at question ' + (i + 1));
+    }
+  }
+}
+
 let stimuli, questions, advancedSocial, baseBank;
 try {
   stimuli = extractArray(practice, 'COMMON_STIMULI');
