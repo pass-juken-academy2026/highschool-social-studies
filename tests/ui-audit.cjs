@@ -181,6 +181,14 @@ function cleanText(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
           if (await region.count() !== 1 || await country.count() !== 1) {
             failures.push('World-history filter did not render both region and country selectors');
           } else {
+            const regionOptions = await region.locator('option').allTextContents();
+            const expectedRegions = ['六大州を選択', 'アジア', 'ヨーロッパ', 'アフリカ', '北アメリカ', '南アメリカ', 'オセアニア'];
+            if (JSON.stringify(regionOptions) !== JSON.stringify(expectedRegions)) {
+              failures.push('World-history region selector must contain exactly the six continents: ' + regionOptions.join(', '));
+            }
+            if (await worldPage.locator('#worldDynastySelect, #dynastySelect, [data-filter="dynasty"]').count()) {
+              failures.push('World-history filter unexpectedly exposes a dynasty selector');
+            }
             if (!(await country.isDisabled())) failures.push('World-history country selector should be disabled before a region is selected');
             await region.selectOption({ label: 'アジア' });
             if (await country.isDisabled()) failures.push('World-history country selector remained disabled after selecting Asia');
