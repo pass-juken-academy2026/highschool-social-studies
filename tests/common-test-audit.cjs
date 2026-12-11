@@ -81,7 +81,8 @@ if (advancedSocial && baseBank) {
   const allPositions = [0, 0, 0, 0];
   for (const [i, q] of bank.entries()) {
     const label = 'social bank question ' + (i + 1);
-    if (!Array.isArray(q) || q.length !== 5) { errors.push(label + ': invalid record shape'); continue; }
+    const expectedLength = i < baseBank.length ? 4 : 5;
+    if (!Array.isArray(q) || q.length !== expectedLength) { errors.push(label + ': invalid record shape'); continue; }
     if (!Array.isArray(q[1]) || q[1].length !== 4 || q[1].some(x => typeof x !== 'string' || !x.trim())) errors.push(label + ': expected four non-empty options');
     if (!Number.isInteger(q[2]) || q[2] < 0 || q[2] > 3) errors.push(label + ': invalid answer index');
     else allPositions[q[2]]++;
@@ -91,7 +92,7 @@ if (advancedSocial && baseBank) {
     allPrompts.add(prompt);
     if (new Set(q[1].map(normalize)).size !== q[1].length) errors.push(label + ': duplicate options');
   }
-  if (allPositions.some(n => n !== 11)) errors.push('Social-bank answer positions should be balanced 11 per option.');
+  if (allPositions.some(n => n !== 11)) errors.push('Social-bank answer positions should be balanced 11 per option; found ' + allPositions.join('/'));
 }
 if (advancedSocial) {
   if (advancedSocial.length !== 8) errors.push('Expected eight advanced social questions.');
