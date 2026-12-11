@@ -67,7 +67,46 @@ for (let i = 0; i < caseMatches.length; i++) {
   for (const q of qMatches) positions[Number(q[3])]++;
   if (Math.max(...positions) - Math.min(...positions) > 1) errors.push(match[1] + ': answer positions are imbalanced');
 }
-let stimuli, questions;
+let stimuli, questions, advancedSocial;
+try {
+  stimuli = extractArray(practice, 'COMMON_STIMULI');
+  questions = extractArray(practice, 'COMMON_TEST');
+  advancedSocial = extractArray(practice, 'ADVANCED_SOCIAL_QUESTIONS');
+} catch (e) { errors.push(e.message); }
+if (advancedSocial) {
+  if (advancedSocial.length !== 8) errors.push('Expected eight advanced social questions.');
+  const advancedPositions = [0, 0, 0, 0];
+  const advancedPrompts = new Set();
+  for (const [i, q] of advancedSocial.entries()) {
+    const label = 'advanced social question ' + (i + 1);
+    if (!Array.isArray(q) || q.length !== 5) { errors.push(label + ': invalid record shape'); continue; }
+    if (!Array.isArray(q[1]) || q[1].length !== 4 || q[1].some(x => typeof x !== 'string' || !x.trim())) errors.push(label + ': expected four non-empty options');
+    if (!Number.isInteger(q[2]) || q[2] < 0 || q[2] > 3) errors.push(label + ': invalid answer index');
+    else advancedPositions[q[2]]++;
+    if (typeof q[3] !== 'string' || q[3].trim().length < 15) errors.push(label + ': missing or insufficient explanation');
+    if (!Number.isInteger(q[4]) || q[4] < 0 || q[4] >= (stimuli || []).length) errors.push(label + ': invalid stimulus index');
+    const prompt = normalize(q[0]);
+    if (advancedPrompts.has(prompt)) errors.push(label + ': duplicate prompt');
+    advancedPrompts.add(prompt);
+    if (new Set(q[1].map(normalize)).size !== q[1].length) errors.push(label + ': duplicate options');
+  }
+  if (advancedPositions.some(n => n !== 2)) errors.push('Advanced social answer positions should be balanced 2 per option.');
+  const expected = [
+    ['人口1人当たりの輸出額', 'B地域'],
+    ['風上側で湿った空気', '上昇時の冷却・凝結と、下降時の昇温・乾燥'],
+    ['工場労働者の日記', '作成者の立場と記録の目的を踏まえ'],
+    ['鉄道が開通した後', '鉄道の開通が輸送費や移動時間を下げ'],
+    ['需要が増加し', '価格は上がり、取引量も増える'],
+    ['名目賃金が前年より2％', 'おおむね低下した'],
+    ['内閣不信任決議案が可決', '10日以内に衆議院が解散されなければ'],
+    ['新しい条例案', '住民の意見募集や公聴会を行い']
+  ];
+  for (const [promptPart, answerPart] of expected) {
+    const q = advancedSocial.find(item => String(item[0]).includes(promptPart));
+    if (!q) errors.push('Missing advanced social answer-check target: ' + promptPart);
+    else if (!normalize(q[1][q[2]]).includes(normalize(answerPart))) errors.push('Advanced social answer mismatch: ' + promptPart);
+  }
+}
 try {
   stimuli = extractArray(practice, 'COMMON_STIMULI');
   questions = extractArray(practice, 'COMMON_TEST');
