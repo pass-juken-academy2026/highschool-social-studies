@@ -36,6 +36,15 @@ const questionRecords = [...casesSource.matchAll(/makeSocialQuestion\("([^"]*)",
 if (caseCount !== 42) errors.push('Expected 42 common/mock cases, found ' + caseCount);
 if (questionCalls.length !== 192) errors.push('Expected 192 common/mock questions, found ' + questionCalls.length);
 if (questionRecords.length !== 192) errors.push('Expected to parse 192 complete common/mock question records, found ' + questionRecords.length);
+const expectedTrackSpecific = [
+  ['財政政策を評価する際に確認したいことは？', '実施期間・対象範囲・景気への効果・費用と将来の財政負担'],
+  ['統計と住民意見の内容が食い違う場合', '対象者・調査方法・期間を確かめ、違いが生じた背景を調べる']
+];
+for (const [promptPart, answerPart] of expectedTrackSpecific) {
+  const q = questionRecords.find(item => item[1].includes(promptPart));
+  const options = q ? [...q[2].matchAll(/"([^"]*)"/g)].map(x => x[1]) : [];
+  if (!q || options[Number(q[3])] !== answerPart) errors.push('Track-specific expected answer mismatch: ' + promptPart);
+}
 const normalize = s => String(s || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
 const seenCasePrompts = new Set();
 for (const match of questionCalls) {
