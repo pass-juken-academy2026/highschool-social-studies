@@ -67,12 +67,32 @@ for (let i = 0; i < caseMatches.length; i++) {
   for (const q of qMatches) positions[Number(q[3])]++;
   if (Math.max(...positions) - Math.min(...positions) > 1) errors.push(match[1] + ': answer positions are imbalanced');
 }
-let stimuli, questions, advancedSocial;
+let stimuli, questions, advancedSocial, baseBank;
 try {
   stimuli = extractArray(practice, 'COMMON_STIMULI');
   questions = extractArray(practice, 'COMMON_TEST');
   advancedSocial = extractArray(practice, 'ADVANCED_SOCIAL_QUESTIONS');
+  baseBank = extractArray(practice, 'BANK');
 } catch (e) { errors.push(e.message); }
+if (advancedSocial && baseBank) {
+  const bank = baseBank.concat(advancedSocial);
+  if (baseBank.length !== 36 || advancedSocial.length !== 8) errors.push('Expected 36 base and eight advanced social-bank questions.');
+  const allPrompts = new Set();
+  const allPositions = [0, 0, 0, 0];
+  for (const [i, q] of bank.entries()) {
+    const label = 'social bank question ' + (i + 1);
+    if (!Array.isArray(q) || q.length !== 5) { errors.push(label + ': invalid record shape'); continue; }
+    if (!Array.isArray(q[1]) || q[1].length !== 4 || q[1].some(x => typeof x !== 'string' || !x.trim())) errors.push(label + ': expected four non-empty options');
+    if (!Number.isInteger(q[2]) || q[2] < 0 || q[2] > 3) errors.push(label + ': invalid answer index');
+    else allPositions[q[2]]++;
+    if (typeof q[3] !== 'string' || !q[3].trim()) errors.push(label + ': missing explanation');
+    const prompt = normalize(q[0]);
+    if (allPrompts.has(prompt)) errors.push(label + ': duplicate prompt');
+    allPrompts.add(prompt);
+    if (new Set(q[1].map(normalize)).size !== q[1].length) errors.push(label + ': duplicate options');
+  }
+  if (allPositions.some(n => n !== 11)) errors.push('Social-bank answer positions should be balanced 11 per option.');
+}
 if (advancedSocial) {
   if (advancedSocial.length !== 8) errors.push('Expected eight advanced social questions.');
   const advancedPositions = [0, 0, 0, 0];
