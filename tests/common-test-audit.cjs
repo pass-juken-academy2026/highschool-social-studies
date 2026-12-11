@@ -93,6 +93,18 @@ if (advancedSocial && baseBank) {
     if (new Set(q[1].map(normalize)).size !== q[1].length) errors.push(label + ': duplicate options');
   }
   if (allPositions.some(n => n !== 11)) errors.push('Social-bank answer positions should be balanced 11 per option; found ' + allPositions.join('/'));
+  const expectedBase = [
+    [12, '地租改正', '土地の地価'],
+    [14, '単位面積当たりの収穫量', 'B地域'],
+    [30, '経度が東へ30°', '2時間進む'],
+    [33, '価格弾力性', '1']
+  ];
+  for (const [index, promptPart, expectedAnswer] of expectedBase) {
+    const q = baseBank[index];
+    if (!q || !String(q[0]).includes(promptPart) || q[1][q[2]] !== expectedAnswer) {
+      errors.push('Social-bank replacement answer mismatch at question ' + (index + 1));
+    }
+  }
 }
 if (advancedSocial) {
   if (advancedSocial.length !== 8) errors.push('Expected eight advanced social questions.');
