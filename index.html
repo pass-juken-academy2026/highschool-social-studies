@@ -46,7 +46,7 @@ input,select,textarea{max-width:100%;background:#071d38;color:#f2f8ff;border:1px
 <header><div><span class="tag top-tag">大学入学共通テスト対応の科目構成</span><span class="tag top-tag">高校社会</span><h1>社会スタディラボ</h1><p>共通テストの6科目区分から選び、用語整理・年表・演習・弱点復習に取り組もう。</p></div></header>
 <main><section data-shared-study-tools="true" aria-label="全教科共通ツール" style="margin:16px auto;padding:14px 16px;max-width:1050px;border:1px solid #47718f;border-radius:14px;background:#10233d;color:#edf5ff;font:15px/1.6 system-ui,sans-serif"><strong style="display:block;margin-bottom:4px;color:#7bdcff">全教科共通ツール</strong><span style="display:block;margin-bottom:10px">学習計画・復習・弱点分析・間違いノート・学習履歴・模試タイマー・3段階解説を共通画面で管理。</span><a href="https://pass-juken-academy2026.github.io/learning-portal/shared-study-tools.html" style="display:inline-block;padding:8px 12px;border:1px solid #7bdcff;border-radius:9px;color:#7bdcff;text-decoration:none;font-weight:700">共通学習ツールを開く →</a></section><section class="panel" id="home"><h2>① 科目を選ぶ</h2><p class="muted">下の6科目は共通テストの科目名に合わせています。組み合わせ型は出題範囲を選択して学習します。</p><div class="tracks" id="tracks"></div></section>
 <section class="panel hide" id="workspace"><div class="row"><div><span class="tag" id="trackTag"></span><h2 id="workTitle">学習メニュー</h2></div><button class="secondary" id="backHome">科目選択に戻る</button></div><p class="muted" id="trackDesc"></p><div class="menu" id="menu">
-<button data-mode="people">1. 人物・場所<span>人物、地域、国、都市、用語を整理</span></button><button data-mode="laws">2. 法律・条約<span>法律名・条約名・制度の要点</span></button><button data-mode="timeline">3. 年表<span>年代と出来事を順番に確認</span></button><button data-mode="sequence">4. 時代・王朝・事件順／地理正誤<span>科目に合った順序整理・地理の正誤</span></button><button data-mode="mcq">5. 四択問題<span>解答後に正誤・解説を表示</span></button><button data-mode="tf">6. 正誤問題<span>知識の取り違えを確認</span></button><button data-mode="fill">7. 空欄補充<span>重要語句を思い出す練習</span></button><button data-mode="mock">8. 模擬テスト<span>複数形式をまとめて演習</span></button><button data-mode="common">9. 共通テスト型<span>資料・状況文を読み取る練習</span></button><button data-mode="search">10. 単語検索<span>検索結果から機能1〜4へ移動</span></button></div><div id="stage" class="hide"></div></section>
+<button data-mode="people">1. 人物・場所<span>人物、地域、国、都市、用語を整理</span></button><button data-mode="laws">2. 法律・条約<span>法律名・条約名・制度の要点</span></button><button data-mode="timeline">3. 年表<span>年代と出来事を順番に確認</span></button><button data-mode="sequence">4. 時代・事件順／地理正誤<span>科目に合った順序整理・地理の正誤</span></button><button data-mode="mcq">5. 四択問題<span>解答後に正誤・解説を表示</span></button><button data-mode="tf">6. 正誤問題<span>知識の取り違えを確認</span></button><button data-mode="fill">7. 空欄補充<span>重要語句を思い出す練習</span></button><button data-mode="mock">8. 模擬テスト<span>複数形式をまとめて演習</span></button><button data-mode="common">9. 共通テスト型<span>資料・状況文を読み取る練習</span></button><button data-mode="search">10. 単語検索<span>検索結果から機能1〜4へ移動</span></button></div><div id="stage" class="hide"></div></section>
 <p class="notice">このサイトは学習用の要点整理とサンプル問題です。共通テストの全範囲を網羅したものではありません。実際の出題内容・形式は大学入試センターの公式資料も確認してください。</p></main><footer class="footer">社会スタディラボ · 共通テスト6科目区分</footer>
 <script src="bank-data.js"></script>
 <script src="bank-data-geo.js"></script>
@@ -383,11 +383,11 @@ function slug(s){return String(s).replace(/[^\wぁ-んァ-ヶ一-龠ー]/g,"-");
 function renderTracks(){$("tracks").innerHTML=TRACKS.map(t=>'<button class="track" data-track="'+t.id+'"><strong>'+t.icon+' '+esc(t.name)+'</strong><small>'+esc(t.desc)+'</small><span class="tag">この科目を学ぶ →</span></button>').join("");}
 function chooseTrack(id){active=TRACKS.find(t=>t.id===id)||TRACKS[0];$("workspace").classList.remove("hide");$("trackTag").textContent=active.name;$("workTitle").textContent="学習メニュー";$("trackDesc").textContent=active.desc;$("stage").classList.add("hide");$("menu").classList.remove("hide");$("workspace").scrollIntoView({behavior:"smooth",block:"start"});}
 function goHome(){if(quizTimerId){clearInterval(quizTimerId);quizTimerId=null;}$("workspace").classList.add("hide");$("home").scrollIntoView({behavior:"smooth",block:"start"});}
-function modeName(m){return ({people:"人物・場所",laws:"法律・条約",timeline:"年表",sequence:"時代・王朝・事件順／地理正誤"})[m]||m;}
+function modeName(m){return ({people:"人物・場所",laws:"法律・条約",timeline:"年表",sequence:"時代・事件順／地理正誤"})[m]||m;}
 function openMode(mode){if(quizTimerId){clearInterval(quizTimerId);quizTimerId=null;}activeMode=mode;$("menu").classList.add("hide");$("stage").classList.remove("hide");let title="",body="",d=BANK[active.id];
 if(mode==="people"||mode==="laws"){title=mode==="people"?"1. 人物・場所":"2. 法律・条約";body=sortHistoryEntries(d[mode],mode).map(x=>'<article class="entry" id="entry-'+slug(x[0])+'"><h3>'+esc(x[0])+' <span class="tag">'+esc(x[1])+'</span></h3><p>'+esc(x[2])+'</p><p class="muted">関連：'+esc(x[3])+'</p></article>').join("");}
 if(mode==="timeline"){title="3. 年表";body='<div class="timeline">'+sortTimeline(d.timeline).map(x=>'<article class="event" id="entry-'+slug(x[1])+'"><div class="year">'+esc(x[0])+'</div><strong>'+esc(x[1])+'</strong><div>'+esc(x[2])+'</div></article>').join("")+'</div>';}
-if(mode==="sequence"){title="4. 時代・王朝・事件順／地理正誤";body=d.sequence.map(x=>'<article class="entry" id="entry-'+slug(x[0])+'"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p class="muted">'+esc(x[2])+'</p></article>').join("");if(active.id==="geo"||active.id==="integrated")body+='<h3>地理・資料の正誤チェック</h3>'+d.tf.map(x=>'<article class="entry"><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p><p class="muted">正解：'+(x[2]?"正しい":"誤り")+'。'+esc(x[3])+'</p></article>').join("");}
+if(mode==="sequence"){title="4. 時代・事件順／地理正誤";body=d.sequence.map(x=>'<article class="entry" id="entry-'+slug(x[0])+'"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p class="muted">'+esc(x[2])+'</p></article>').join("");if(active.id==="geo"||active.id==="integrated")body+='<h3>地理・資料の正誤チェック</h3>'+d.tf.map(x=>'<article class="entry"><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p><p class="muted">正解：'+(x[2]?"正しい":"誤り")+'。'+esc(x[3])+'</p></article>').join("");}
 if(mode==="search"){title="10. 単語検索";body='<p class="muted">用語を検索して、人物・場所／法律・条約／年表／順序整理へ移動できます。</p><div class="searchrow"><input id="termSearch" type="search" placeholder="例：憲法、ガンディー、サヘル" aria-label="検索する用語"><button id="doSearch">検索</button></div><div id="searchResults"></div>';}
 if(["mcq","tf","fill","mock","common"].includes(mode)){title=({"mcq":"5. 四択問題","tf":"6. 正誤問題","fill":"7. 空欄補充","mock":"8. 模擬テスト","common":"9. 共通テスト型"})[mode];let scope="";if(active.id==="integrated")scope='<label for="rangeSelect">出題範囲：</label><select id="rangeSelect"><option value="all">3範囲を横断</option><option value="geo">地理総合</option><option value="history">歴史総合</option><option value="public">公共</option></select>';body='<p class="muted">解答後に正誤・解説・間違えた範囲を表示します。</p>'+scope+'<div id="quiz"></div><div class="toolbar"><button id="gradeQuiz">採点して弱点を確認</button><button class="secondary" id="retryQuiz">もう一度出題</button></div><div id="quizResult"></div>';}
 $("stage").innerHTML='<div class="row"><h2>'+title+'</h2><button class="ghost" id="menuBack">メニューへ戻る</button></div>'+body;
@@ -422,28 +422,6 @@ if(["people","laws","timeline","sequence"].includes(mode)){
    const y=text.match(/(\\d{3,4})年/);if(y)return eraFromYear(Number(y[1]));
    return "時代未分類";
  };
- const worldDynasty=card=>{
-   const primary=card.querySelector("h3")?.textContent||"";
-   const text=facetText(card);
-   const dynasties=[
-     ["殷・商王朝",/殷王朝|商王朝|殷（商）/],["周王朝",/周王朝|西周|東周/],["秦王朝",/秦王朝|秦の始皇帝|秦朝/],
-     ["漢王朝",/漢王朝|前漢|後漢|漢朝/],["隋王朝",/隋王朝|隋朝/],["唐王朝",/唐王朝|唐朝/],["宋王朝",/宋王朝|北宋|南宋|宋朝/],
-     ["元王朝",/元王朝|元朝/],["明王朝",/明王朝|明朝/],["清王朝",/清王朝|清朝/],
-     ["バビロン第一王朝",/バビロン第一王朝/],["新バビロニア王国",/新バビロニア/],["バビロニア王国",/バビロニア王国/],["アケメネス朝",/アケメネス朝|ペルシア帝国/],["パルティア",/パルティア/],["ササン朝",/ササン朝/],["ウマイヤ朝",/ウマイヤ朝/],
-     ["アッバース朝",/アッバース朝/],["ファーティマ朝",/ファーティマ朝/],["セルジューク朝",/セルジューク朝/],
-     ["アイユーブ朝",/アイユーブ朝/],["マムルーク朝",/マムルーク朝/],["オスマン帝国",/オスマン帝国/],["モンゴル帝国",/モンゴル帝国/],["ドイツ帝国",/ドイツ帝国/],["ロシア帝国",/ロシア帝国/],["大英帝国",/大英帝国/],["スペイン帝国",/スペイン帝国/],["カロリング帝国",/カロリング帝国/],
-     ["サファヴィー朝",/サファヴィー朝/],["マウリヤ朝",/マウリヤ朝/],["クシャーナ朝",/クシャーナ朝/],
-     ["グプタ朝",/グプタ朝/],["ムガル帝国",/ムガル帝国/],["プトレマイオス朝",/プトレマイオス朝/],
-     ["セレウコス朝",/セレウコス朝/],["ローマ帝国",/ローマ帝国|ローマ皇帝|ローマ帝政/],
-     ["ビザンツ帝国",/ビザンツ帝国|東ローマ帝国/],["フランク王国",/フランク王国/],["カロリング朝",/カロリング朝/],
-     ["神聖ローマ帝国",/神聖ローマ帝国/],["ハプスブルク家",/ハプスブルク家|ハプスブルク朝/],
-     ["ブルボン朝",/ブルボン朝/],["テューダー朝",/テューダー朝/],["スチュアート朝",/スチュアート朝/],
-     ["ロマノフ朝",/ロマノフ朝/],["サファヴィー朝",/サファヴィー朝/],["マケドニア王国",/マケドニア王国/]
-   ];
-   for(const [label,re] of dynasties)if(re.test(primary))return label;
-   for(const [label,re] of dynasties)if(re.test(text))return label;
-   return "王朝・国家（その他）";
- };
  const geographicPlace=card=>{
    const primary=card.querySelector("h3")?.textContent||"";
    const text=facetText(card);
@@ -466,7 +444,6 @@ if(["people","laws","timeline","sequence"].includes(mode)){
  };
  const facetValue=card=>{
    if(active.id==="jhist")return japaneseEra(card);
-   if(active.id==="whist")return worldDynasty(card);
    if(active.id==="geo")return geographicPlace(card);
    if(mode==="timeline"){const y=(card.querySelector(".year")?.textContent||"").match(/\d{3,4}/);return y?Math.floor(Number(y[0])/100)*100+"年代":"年代不明";}
    const tag=card.querySelector(".tag");if(tag)return tag.textContent.trim();
