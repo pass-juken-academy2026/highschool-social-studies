@@ -523,7 +523,7 @@ if(["people","laws","timeline","sequence"].includes(mode)){
        ["南アメリカ",/南アメリカ|南米|ラテンアメリカ/],
        ["オセアニア",/オセアニア|太平洋諸島/]
      ];
-     for(const [region,re] of broad)if(re.test(text))return {country:"複数国・地域横断",region};
+     for(const [region,re] of broad)if(re.test(text))return {country:"",region};
      return {country:"複数国・地域横断",region:""};
    };
    const regionSelect=document.createElement("select");
