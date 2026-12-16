@@ -188,11 +188,11 @@ if (advancedSocial) {
   }
   if (advancedPositions.some(n => n !== 2)) errors.push('Advanced social answer positions should be balanced 2 per option.');
   const expected = [
-    ['人口1人当たりの輸出額', 'B地域'],
+    ['沿岸都市Aと内陸都市B', '沿岸部では海洋が熱を蓄えたり放出したりし、気温変化を緩和する'],
     ['風上側で湿った空気', '上昇時の冷却・凝結と、下降時の昇温・乾燥'],
-    ['工場労働者の日記', '作成者の立場と記録の目的を踏まえ'],
-    ['鉄道が開通した後', '鉄道の開通が輸送費や移動時間を下げ'],
-    ['需要が増加し', '価格は上がり、取引量も増える'],
+    ['工場の記録に賃金の記載', 'この記録だけでは判断できず'],
+    ['年間生産量は1,200個から1,500個', '12個から10個に減少し'],
+    ['需要が増加する一方、供給は減少', '価格は上がるが、取引量の変化は需要・供給の変化幅によって異なる'],
     ['名目賃金が前年より2％', 'おおむね低下した'],
     ['内閣不信任決議案が可決', '10日以内に衆議院が解散されなければ'],
     ['新しい条例案', '住民の意見募集や公聴会を行い']
@@ -201,6 +201,22 @@ if (advancedSocial) {
     const q = advancedSocial.find(item => String(item[0]).includes(promptPart));
     if (!q) errors.push('Missing advanced social answer-check target: ' + promptPart);
     else if (!normalize(q[1][q[2]]).includes(normalize(answerPart))) errors.push('Advanced social answer mismatch: ' + promptPart);
+  }
+
+  const revisedAdvanced = [
+    ['沿岸都市Aと内陸都市B', '沿岸部では海洋が熱を蓄えたり放出したりし'],
+    ['工場の記録に賃金の記載', 'この記録だけでは判断できず'],
+    ['年間生産量は1,200個から1,500個', '12個から10個に減少し'],
+    ['需要が増加する一方、供給は減少', '価格は上がるが、取引量の変化は需要・供給の変化幅によって異なる']
+  ];
+  for (const [promptPart, answerPart] of revisedAdvanced) {
+    const q = advancedSocial.find(item => String(item[0]).includes(promptPart));
+    if (!q || !normalize(q[1][q[2]]).includes(normalize(answerPart))) {
+      errors.push('Advanced semantic-overlap revision missing: ' + promptPart);
+    }
+  }
+  if (advancedSocial.some(q => /人口1人当たりの輸出額|需要が増加し、供給曲線は変化しない|鉄道の開通が輸送費や移動時間を下げ/.test(q[0]))) {
+    errors.push('An advanced question with a repeated base-bank skill remains.');
   }
 }
 try {
