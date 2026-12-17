@@ -132,9 +132,9 @@ if (advancedSocial && baseBank) {
     [4, '等高線の間隔が周囲より狭く', '水平距離に対する標高の変化が大きい急斜面'],
     [5, '人口規模が異なる2地域の医療', '人口当たりの利用者数や利用率を比べる'],
     [6, 'A国の人口は1000万人', 'B国'],
-    [7, 'ある史料が支配者の命令', '作成目的や立場が内容に影響していないか'],
+    [7, '鎌倉幕府が御家人を統制', '御成敗式目'], 
     [8, '雨温図で年間を通じて気温が高く', '緯度だけでなく季節風や気圧帯も確認する'],
-    [9, '二つの地域の工業化の時期', '資源・技術・市場・政策などの条件を比べる'],
+    [9, '下関条約で清が日本に割譲', '台湾と澎湖諸島'], 
     [10, '明治維新（1868年）', '明治維新→憲法発布→日清戦争'],
     [11, '産業革命期に都市人口', '工場などの雇用を求めて人々が都市へ移動したため'],
     [12, '地租改正で、地租を納める基準', '土地の地価'],
@@ -157,7 +157,7 @@ if (advancedSocial && baseBank) {
     [29, '比例代表制の主な特徴', '政党などの得票に応じて議席を配分する'],
     [30, '経度が東へ30°', '2時間進む'],
     [31, '有権者1,200人', '70%'],
-    [32, '消費者物価指数が前年100', '3%上昇'],
+    [32, '所得が高くなるほど、所得に対する税率', '累進課税'], 
     [33, '価格が1000円から1100円', '1'],
     [34, '国の歳出が歳入', '財政赤字'],
     [35, '円安になると', '下がり、価格競争力が高まりやすい']
@@ -190,7 +190,7 @@ if (advancedSocial) {
   const expected = [
     ['沿岸都市Aと内陸都市B', '沿岸部では海洋が熱を蓄えたり放出したりし、気温変化を緩和する'],
     ['風上側で湿った空気', '上昇時の冷却・凝結と、下降時の昇温・乾燥'],
-    ['工場の記録に賃金の記載', 'この記録だけでは判断できず'],
+    ['国Aは労働者1人で米10単位', '国B。布1単位の機会費用は米1単位で、国Aより低い'], 
     ['年間生産量は1,200個から1,500個', '12個から10個に減少し'],
     ['需要が増加する一方、供給は減少', '価格は上がるが、取引量の変化は需要・供給の変化幅によって異なる'],
     ['名目賃金が前年より2％', 'おおむね低下した'],
@@ -205,7 +205,7 @@ if (advancedSocial) {
 
   const revisedAdvanced = [
     ['沿岸都市Aと内陸都市B', '沿岸部では海洋が熱を蓄えたり放出したりし'],
-    ['工場の記録に賃金の記載', 'この記録だけでは判断できず'],
+    ['国Aは労働者1人で米10単位', '国B。布1単位の機会費用は米1単位で、国Aより低い'], 
     ['年間生産量は1,200個から1,500個', '12個から10個に減少し'],
     ['需要が増加する一方、供給は減少', '価格は上がるが、取引量の変化は需要・供給の変化幅によって異なる']
   ];
@@ -214,6 +214,15 @@ if (advancedSocial) {
     if (!q || !normalize(q[1][q[2]]).includes(normalize(answerPart))) {
       errors.push('Advanced semantic-overlap revision missing: ' + promptPart);
     }
+  }
+  const comparativeAdvantage = advancedSocial[2];
+  if (!comparativeAdvantage || !String(comparativeAdvantage[0]).includes('国Aは労働者1人で米10単位') ||
+      comparativeAdvantage[2] !== 3 ||
+      !String(comparativeAdvantage[1][comparativeAdvantage[2]]).includes('国B。布1単位の機会費用は米1単位')) {
+    errors.push('Advanced social question 3: comparative-advantage calculation or answer is incorrect.');
+  }
+  if (advancedSocial.some(q => String(q[0]).includes('工場の記録に賃金の記載'))) {
+    errors.push('Retired historical-source inference question remains in advanced social bank.');
   }
   if (advancedSocial.some(q => /人口1人当たりの輸出額|需要が増加し、供給曲線は変化しない|鉄道の開通が輸送費や移動時間を下げ/.test(q[0]))) {
     errors.push('An advanced question with a repeated base-bank skill remains.');
